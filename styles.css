@@ -122,6 +122,17 @@ h1 span { color: var(--pink-deep); }
 .wish-button { position: relative; z-index: 1; margin-top: 31px; padding: 13px 17px 13px 20px; display: flex; align-items: center; gap: 18px; color: var(--pink-deep); border: 1px solid #f2c4cb; border-radius: 100px; background: rgba(255,255,255,.8); font: 700 11px 'DM Sans', sans-serif; letter-spacing: .13em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
 .wish-button strong { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--pink); font-size: 13px; }
 .wish-button:hover, .wish-button:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 8px 20px rgba(232,120,143,.16); outline: none; }
+.celebration { position: absolute; z-index: 4; top: 484px; left: 50%; width: 1px; height: 1px; pointer-events: none; }
+.celebration-piece { position: absolute; left: 0; top: 0; display: block; color: var(--pink-deep); font-size: 20px; line-height: 1; opacity: 0; animation: kitty-burst 1.25s cubic-bezier(.2,.72,.25,1) forwards; animation-delay: var(--delay); transform: rotate(var(--rotate)) scale(.7); }
+.celebration-piece:nth-child(3n) { color: #f3b74b; font-size: 16px; }
+.celebration-piece:nth-child(3n + 1) { color: var(--pink); }
+.celebration-piece:nth-child(4n) { font-size: 25px; }
+@keyframes kitty-burst {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+  12% { opacity: 1; }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--rotate)) scale(1); }
+}
 .hidden-wish { max-width: 330px; margin: 0; max-height: 0; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; opacity: 0; transition: max-height .4s ease, opacity .4s ease, margin .4s ease; }
 .hidden-wish.show { max-height: 70px; margin-top: 15px; opacity: 1; }
 .footer-note { font-size: 9px; letter-spacing: .15em; }
@@ -134,4 +145,5 @@ h1 span { color: var(--pink-deep); }
   .confetti-two { right: 22px; }
   .main-copy { font-size: 15px; }
   .illustration { transform: scale(.92); margin-bottom: -2px; }
+  .celebration { top: 514px; }
 }
